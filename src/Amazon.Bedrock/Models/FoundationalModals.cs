@@ -114,7 +114,18 @@ public static class FoundationalModals
             Regions = [AwsRegion.USEast1, AwsRegion.USEast2, AwsRegion.USWest2]
         }; // Image, Video, Text
 
-        public static readonly RerankModelInfo    RerankV1           = new("amazon.rerank-v1:0");
+        // https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html
+        // Open-weight MoE (1.1T total / 55B active). Text in, text out.
+        // Cross-region inference only (US Geo + Global); in-region invocation is not supported.
+        // Knowledge cutoff: May 2026
+        public static readonly FoundationModel Ergo_1_0 = new("amazon.ergo-1.0", InferenceProfileRegionFlags.Global | InferenceProfileRegionFlags.US) {
+            InferenceProfile = "us.amazon.ergo-1.0",
+            Regions = [AwsRegion.USEast1, AwsRegion.USEast2, AwsRegion.USWest1, AwsRegion.USWest2],
+            MaxInputTokenCount = 1_000_000,
+            MaxOutputTokenCount = 131_072
+        };
+
+        public static readonly RerankModelInfo    RerankV1          = new("amazon.rerank-v1:0");
         public static readonly EmbeddingModelInfo TitanEmbedImageV1  = new("amazon.titan-embed-image-v1", [256, 384, 1024]);
     }
 
