@@ -27,4 +27,10 @@ public class ConverseResult
 
     [JsonPropertyName("usage")]
     public TokenUsage Usage { get; init; }
+
+    /// <summary>
+    /// The text of the last non-reasoning text block in the output message, or null if there is none.
+    /// </summary>
+    [JsonIgnore]
+    public string? Text => Output?.Message?.GetText();
 }
